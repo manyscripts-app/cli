@@ -1,6 +1,6 @@
-# manyscripts
+# Add a TikTok, YouTube and Instagram transcript MCP server to your AI apps
 
-Add the [ManyScripts](https://www.manyscripts.com) MCP server to your AI apps in one command. Your agent can then get transcripts of TikTok, YouTube, Instagram, X, Facebook, Xiaohongshu (RedNote), Bluesky and LinkedIn videos.
+One command adds the [ManyScripts](https://www.manyscripts.com) MCP server to Claude Code, Cursor, VS Code, Windsurf, Codex and Gemini CLI. Your AI agent can then get the transcript of a TikTok, YouTube, Instagram, X, Facebook, Xiaohongshu (RedNote), Bluesky or LinkedIn video from its link.
 
 ```bash
 npx -y github:manyscripts-app/cli init
