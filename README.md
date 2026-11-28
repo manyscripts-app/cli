@@ -33,4 +33,4 @@ Checked 2026-11-26: code.claude.com/docs/en/mcp, support.claude.com/en/articles/
 
 ## License
 
-MIT
+Copyright (c) 2026 ManyScripts. All rights reserved.

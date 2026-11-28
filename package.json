@@ -10,5 +10,5 @@
   "keywords": ["mcp", "transcript", "tiktok", "youtube", "instagram", "claude", "cursor", "codex"],
   "homepage": "https://www.manyscripts.com",
   "repository": { "type": "git", "url": "git+https://github.com/manyscripts-app/cli.git" },
-  "license": "MIT"
+  "license": "UNLICENSED"
 }
