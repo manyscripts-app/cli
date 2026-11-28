@@ -142,3 +142,52 @@ test("addToToml on a missing file creates it", () => {
   assert.equal(addToToml({ file: f }), "added");
   assert.match(fs.readFileSync(f, "utf8"), /^\[mcp_servers\.manyscripts\]/);
 });
+
+test("adds /transcript to Claude Code and Cursor", () => {
+  fs.mkdirSync(p(".cursor"));
+  const r = init({ only: ["claude-code", "cursor"], onPath: noBins });
+  const cc = fs.readFileSync(p(".claude", "commands", "transcript.md"), "utf8");
+  assert.match(cc, /^---\ndescription: /);
+  assert.match(cc, /\$ARGUMENTS/);
+  assert.match(cc, /extractTranscript/);
+  const cur = fs.readFileSync(p(".cursor", "commands", "transcript.md"), "utf8");
+  assert.doesNotMatch(cur, /^---/);
+  assert.match(cur, /extractTranscript/);
+  assert.ok(r.every((row) => row.results.some((l) => /^added \/transcript/.test(l))));
+});
+
+test("never overwrites the user's own /transcript command", () => {
+  fs.mkdirSync(p(".claude", "commands"), { recursive: true });
+  fs.writeFileSync(p(".claude", "commands", "transcript.md"), "my own command\n");
+  const r = init({ only: ["claude-code"], onPath: noBins });
+  assert.equal(fs.readFileSync(p(".claude", "commands", "transcript.md"), "utf8"), "my own command\n");
+  assert.ok(r[0].results.some((l) => /^skipped: you already have a \/transcript command/.test(l)));
+});
+
+test("second run says the command is already there", () => {
+  init({ only: ["claude-code"], onPath: noBins });
+  const r = init({ only: ["claude-code"], onPath: noBins });
+  assert.ok(r[0].results.some((l) => /^already \/transcript/.test(l)));
+});
+
+test("updates an older /transcript that the installer wrote", () => {
+  fs.mkdirSync(p(".claude", "commands"), { recursive: true });
+  fs.writeFileSync(p(".claude", "commands", "transcript.md"), "old text\n<!-- added by manyscripts-app/cli -->\n");
+  const r = init({ only: ["claude-code"], onPath: noBins });
+  assert.match(fs.readFileSync(p(".claude", "commands", "transcript.md"), "utf8"), /extractTranscript/);
+  assert.ok(r[0].results.some((l) => /^updated \/transcript/.test(l)));
+});
+
+test("--no-command and dry run leave commands alone", () => {
+  init({ only: ["claude-code"], onPath: noBins, commands: false });
+  assert.equal(fs.existsSync(p(".claude", "commands", "transcript.md")), false);
+  const r = init({ only: ["claude-code"], onPath: noBins, dryRun: true });
+  assert.equal(fs.existsSync(p(".claude", "commands", "transcript.md")), false);
+  assert.ok(r[0].results.some((l) => /^would add \/transcript/.test(l)));
+});
+
+test("Codex and Gemini get no command file", () => {
+  fs.mkdirSync(p(".codex"));
+  init({ only: ["codex"], onPath: noBins });
+  assert.equal(fs.existsSync(p(".codex", "prompts")), false);
+});
