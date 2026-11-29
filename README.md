@@ -26,6 +26,8 @@ In Claude Code and Cursor, the installer also adds 2 slash commands.
 
 If you already have a command with the same name, it is left alone. Skip both with `--no-command`.
 
+For the REST API, plans and code examples, see https://www.manyscripts.com/developers.
+
 ## What it changes
 
 | App | How |
