@@ -111,7 +111,7 @@ test("uses the app's own command when it is installed", () => {
   const calls = [];
   const r = init({ only: ["claude-code"], onPath: (b) => b === "claude", run: (bin, args) => { calls.push([bin, ...args]); return { status: 0 }; } });
   assert.deepEqual(calls[0], ["claude", "mcp", "add", "--transport", "http", "--scope", "user", "manyscripts", "https://www.manyscripts.com/api/mcp"]);
-  assert.deepEqual(r[0].results, ["added"]);
+  assert.equal(r[0].results[0], "added");
   assert.equal(fs.existsSync(p(".claude.json")), false);
 });
 
