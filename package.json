@@ -4,7 +4,7 @@
   "description": "npx github:manyscripts-app/cli init. Adds the ManyScripts video transcript MCP server to Claude Code, Cursor, Windsurf, VS Code, Codex and Gemini CLI in one command.",
   "type": "module",
   "bin": { "manyscripts": "bin/manyscripts.js" },
-  "files": ["bin", "src", "README.md", "LICENSE"],
+  "files": ["bin", "src", "templates", "README.md"],
   "engines": { "node": ">=18" },
   "scripts": { "test": "node --test test/*.test.js" },
   "keywords": ["mcp", "transcript", "tiktok", "youtube", "instagram", "claude", "cursor", "codex"],

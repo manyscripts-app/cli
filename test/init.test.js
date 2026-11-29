@@ -200,3 +200,9 @@ test("adds /creator next to /transcript", () => {
   assert.match(c, /\$ARGUMENTS/);
   assert.ok(r[0].results.some((l) => /^added \/creator/.test(l)));
 });
+
+test("/creator carries the full method with Creator Mode's fixed labels", () => {
+  init({ only: ["claude-code"], onPath: noBins });
+  const c = fs.readFileSync(p(".claude", "commands", "creator.md"), "utf8");
+  for (const s of ["Question Opener", "The Expert Friend", "older than 30 days", "listCreatorVideos", "views per day"]) assert.ok(c.includes(s), s);
+});
