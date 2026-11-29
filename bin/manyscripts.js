@@ -8,12 +8,12 @@ Usage:
   npx github:manyscripts-app/cli init              Add ManyScripts to every AI app found on this computer
   npx github:manyscripts-app/cli init --dry-run    Show what would change, change nothing
   npx github:manyscripts-app/cli init --only cursor,codex
-  npx github:manyscripts-app/cli init --no-command  Skip the /transcript slash command
+  npx github:manyscripts-app/cli init --no-command  Skip the /transcript and /creator commands
 
 Apps: ${clientIds().join(", ")}
 
 Server: ${SERVER_URL}
-It also adds a /transcript slash command to Claude Code and Cursor, unless you already have one.
+It also adds /transcript and /creator slash commands to Claude Code and Cursor, unless you already have them.
 Each config file is backed up to <file>.manyscripts-bak before it changes.
 `;
 

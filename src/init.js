@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { CLIENTS, SERVER_NAME, SERVER_URL } from "./clients.js";
-import { COMMAND_NAME, addCommand } from "./commands.js";
+import { addCommand } from "./commands.js";
 
 const BACKUP_SUFFIX = ".manyscripts-bak";
 
@@ -72,7 +72,7 @@ const defaultRun = (bin, args) =>
 
 /**
  * opts: { dryRun, only: string[] | null, onPath, run, commands }
- * commands: false skips the /transcript slash command
+ * commands: false skips the /transcript and /creator slash commands
  * Returns [{ id, name, results: string[], after?, manual? }]
  */
 export function init(opts = {}) {
@@ -103,10 +103,11 @@ export function init(opts = {}) {
           row.results.push(`${r} (${f.file})`);
         }
       }
-      if (commands && c.command) {
-        const cmd = c.command();
-        const r = addCommand(cmd, dryRun);
-        row.results.push(r.startsWith("skipped") ? `${r} (${cmd.file})` : `${r} /${COMMAND_NAME} (${cmd.file})`);
+      if (commands && c.commands) {
+        for (const cmd of c.commands()) {
+          const r = addCommand(cmd, dryRun);
+          row.results.push(r.startsWith("skipped") ? `${r} (${cmd.file})` : `${r} /${cmd.name} (${cmd.file})`);
+        }
       }
       row.after = c.after;
     }

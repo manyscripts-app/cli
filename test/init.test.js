@@ -191,3 +191,12 @@ test("Codex and Gemini get no command file", () => {
   init({ only: ["codex"], onPath: noBins });
   assert.equal(fs.existsSync(p(".codex", "prompts")), false);
 });
+
+test("adds /creator next to /transcript", () => {
+  const r = init({ only: ["claude-code"], onPath: noBins });
+  const c = fs.readFileSync(p(".claude", "commands", "creator.md"), "utf8");
+  assert.match(c, /argument-hint: /);
+  assert.match(c, /extractTranscript/);
+  assert.match(c, /\$ARGUMENTS/);
+  assert.ok(r[0].results.some((l) => /^added \/creator/.test(l)));
+});

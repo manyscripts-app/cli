@@ -13,15 +13,18 @@ npx -y github:manyscripts-app/cli init --dry-run           # show what would cha
 npx -y github:manyscripts-app/cli init --only cursor,codex # pick apps
 ```
 
-## The /transcript command
+## The /transcript and /creator commands
 
-In Claude Code and Cursor, the installer also adds a `/transcript` slash command. Type `/transcript` and a video link, and add what you want if you like:
+In Claude Code and Cursor, the installer also adds 2 slash commands.
 
 ```
 /transcript https://www.tiktok.com/@user/video/123 summarize it in 3 bullets
+/creator Veritasium
 ```
 
-If you already have a `/transcript` command, it is left alone. Skip this with `--no-command`.
+`/transcript` gets the transcript of a video link and does what you ask with it. `/creator` reads 5 to 10 of a creator's videos and explains their hooks, structure and top videos, then suggests new ideas in their style. For a TikTok, Instagram or X creator, paste their video links.
+
+If you already have a command with the same name, it is left alone. Skip both with `--no-command`.
 
 ## What it changes
 

@@ -3,7 +3,7 @@
 import os from "node:os";
 import path from "node:path";
 import fs from "node:fs";
-import { COMMAND_NAME, claudeCodeCommand, cursorCommand } from "./commands.js";
+import { COMMANDS, claudeCodeCommand, cursorCommand } from "./commands.js";
 
 export const SERVER_NAME = "manyscripts";
 export const SERVER_URL = "https://www.manyscripts.com/api/mcp";
@@ -27,7 +27,7 @@ const appSupport = () =>
  * - cli (optional): { bin, args } run instead of editing files when `bin` is on PATH
  * - files (optional): () => [{ file, key, entry, toml? }] edited when the CLI is not available
  * - manual (optional): text to print instead of changing anything
- * - command (optional): () => { file, text } for the /transcript slash command
+ * - commands (optional): () => [{ name, file, text }] for the /transcript and /creator slash commands
  */
 export const CLIENTS = [
   {
@@ -36,8 +36,8 @@ export const CLIENTS = [
     detect: (onPath) => onPath("claude") || exists(path.join(home(), ".claude")),
     cli: { bin: "claude", args: ["mcp", "add", "--transport", "http", "--scope", "user", SERVER_NAME, SERVER_URL] },
     files: () => [{ file: path.join(home(), ".claude.json"), key: "mcpServers", entry: { type: "http", url: SERVER_URL } }],
-    command: () => ({ file: path.join(home(), ".claude", "commands", `${COMMAND_NAME}.md`), text: claudeCodeCommand() }),
-    after: "In Claude Code, run /mcp and pick manyscripts to sign in. Then type /transcript and a video link.",
+    commands: () => COMMANDS.map((c) => ({ name: c.name, file: path.join(home(), ".claude", "commands", `${c.name}.md`), text: claudeCodeCommand(c) })),
+    after: "In Claude Code, run /mcp and pick manyscripts to sign in. Then type /transcript and a video link, or /creator and a creator.",
   },
   {
     id: "claude-desktop",
@@ -52,8 +52,8 @@ export const CLIENTS = [
     name: "Cursor",
     detect: () => exists(path.join(home(), ".cursor")),
     files: () => [{ file: path.join(home(), ".cursor", "mcp.json"), key: "mcpServers", entry: { url: SERVER_URL } }],
-    command: () => ({ file: path.join(home(), ".cursor", "commands", `${COMMAND_NAME}.md`), text: cursorCommand() }),
-    after: "Cursor asks you to sign in the first time it uses ManyScripts. In chat, type /transcript and a video link.",
+    commands: () => COMMANDS.map((c) => ({ name: c.name, file: path.join(home(), ".cursor", "commands", `${c.name}.md`), text: cursorCommand(c) })),
+    after: "Cursor asks you to sign in the first time it uses ManyScripts. In chat, type /transcript and a video link, or /creator and a creator.",
   },
   {
     id: "windsurf",
