@@ -8,10 +8,12 @@ Usage:
   npx github:manyscripts-app/cli init              Add ManyScripts to every AI app found on this computer
   npx github:manyscripts-app/cli init --dry-run    Show what would change, change nothing
   npx github:manyscripts-app/cli init --only cursor,codex
+  npx github:manyscripts-app/cli init --no-command  Skip the /transcript slash command
 
 Apps: ${clientIds().join(", ")}
 
 Server: ${SERVER_URL}
+It also adds a /transcript slash command to Claude Code and Cursor, unless you already have one.
 Each config file is backed up to <file>.manyscripts-bak before it changes.
 `;
 
@@ -39,7 +41,7 @@ if (only) {
   }
 }
 
-const report = init({ dryRun, only });
+const report = init({ dryRun, only, commands: !args.includes("--no-command") });
 
 if (!report.length) {
   process.stdout.write(`No supported AI apps found.\nAdd this remote MCP server by hand: ${SERVER_URL}\n`);

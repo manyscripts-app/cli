@@ -13,6 +13,16 @@ npx -y github:manyscripts-app/cli init --dry-run           # show what would cha
 npx -y github:manyscripts-app/cli init --only cursor,codex # pick apps
 ```
 
+## The /transcript command
+
+In Claude Code and Cursor, the installer also adds a `/transcript` slash command. Type `/transcript` and a video link, and add what you want if you like:
+
+```
+/transcript https://www.tiktok.com/@user/video/123 summarize it in 3 bullets
+```
+
+If you already have a `/transcript` command, it is left alone. Skip this with `--no-command`.
+
 ## What it changes
 
 | App | How |
