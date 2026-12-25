@@ -1,6 +1,6 @@
 # Add a TikTok, YouTube and Instagram transcript MCP server to your AI apps
 
-One command adds the [ManyScripts](https://www.manyscripts.com) MCP server to Claude Code, Cursor, VS Code, Windsurf, Codex and Gemini CLI. Your AI agent can then get the transcript of a TikTok, YouTube, Instagram, X, Facebook, Xiaohongshu (RedNote), Bluesky or LinkedIn video from its link.
+One command adds the [ManyScripts](https://www.manyscripts.com) MCP server to Claude Code, Cursor, VS Code, Windsurf, Codex and Gemini CLI. Your AI agent can then get the transcript of a TikTok, YouTube, Instagram, X, Facebook, Xiaohongshu (RedNote), Bluesky or LinkedIn video, or the text of a Threads post, from its link.
 
 ```bash
 npx -y github:manyscripts-app/cli init
@@ -22,7 +22,7 @@ In Claude Code and Cursor, the installer also adds 2 slash commands.
 /creator Veritasium
 ```
 
-`/transcript` gets the transcript of a video link and does what you ask with it. `/creator` reads 5 to 10 of a creator's videos and explains their hooks, structure and top videos, then suggests new ideas in their style. For a TikTok, Instagram or X creator, paste their video links.
+`/transcript` gets the transcript of a video link and does what you ask with it. `/creator` reads 5 to 10 of a creator's videos and explains their hooks, structure and top videos, then suggests new ideas in their style. It lists the videos of a TikTok or YouTube creator by itself. For an Instagram or X creator, paste their video links.
 
 If you already have a command with the same name, it is left alone. Skip both with `--no-command`.
 
